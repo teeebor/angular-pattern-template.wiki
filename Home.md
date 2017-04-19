@@ -1,1 +1,1 @@
-Welcome to the angular-pattern-template wiki!
+Welcome to the angular-pattern-templatasde wiki!
