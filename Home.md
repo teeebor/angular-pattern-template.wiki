@@ -47,6 +47,7 @@ Létre kell hozni a **Gruntfile.js** nevű filet, majd benne kézzel (ha tudja a
 
 ```
 bower.json
+packages.json
 Gruntfile.js
 src
 |-- app.js
