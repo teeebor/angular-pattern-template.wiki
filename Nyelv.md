@@ -12,7 +12,7 @@ A BabelJS segítségével a legfrisebb szabványokat lehet követni.
 
 Az arrow lényegében a többi nyelvben Lamdbaként nevezett funkció, ami a felsőbb szintű this-t éri el, nincs sajátja. Támogat kifejezést és kifejtést is valamint tud osztozni a tároló paraméterein (arguments változó) amennyiben egy metóduson belül van.
 
-**Példakód a lambdára**
+**Példa**
 
 ```javascript
 // Expression bodies
