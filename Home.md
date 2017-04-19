@@ -1,4 +1,4 @@
-##Angular projekt felépítése
+### Angular projekt felépítése
 
 ```
 |-- src
