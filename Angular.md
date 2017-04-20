@@ -4,14 +4,14 @@
 
 Fontos figyelni arra hogy ne direktben legyenek használva a paraméterek a module metódusain mert minify közben átneveződnek és az angular ilyenkor nem fogja tudni a változóról hogy mi az. Erre az esetre találták ki a tömbös paraméterezést ahogy a példa is mutatja. Minify közben a  string érintetlen marad így használható is. A probléma azért létezik mert az angular kód nem egyből fut le, hanem a keretrendszer injektálja be a megfelelő helyekre.
 
-**Helyes**
+**Ajánlott**
 
 ```javascript
 angular.module('pelda').controller(['$timeout',function($timeout){
   
 }])
 ```
-**Helytelen**
+**Nem ajánlott**
 
 ```javascript
 angular.module('pelda').controller(function($timeout){
@@ -115,9 +115,68 @@ A business logic helye. Adatfeldolgozásoknak ajánlott itt lennie, mivel könny
  NotesController.$inject = ['$scope','NotesModel','Notifications','$route'];
 ```
 
-#### Provider
-
 #### Service
+
+Service esetén a kód példányként jön létre és a this.XY = function(){} property-vel lehet hozzáadni metódusokat.
+
+```javascript
+app.controller('myServiceCtrl', function ($scope, myService) {
+  $scope.artist = myService.getArtist();
+});
+
+app.service('myService', function () {
+  var _artist = '';
+  this.getArtist = function () {
+    return _artist;
+  }
+});
+```
 
 #### Factory
 
+Factory esetén egy objektumot kell visszaadni.
+
+```javascript
+app.controller('myFactoryCtrl', function ($scope, myFactory) {
+  $scope.artist = myFactory.getArtist()
+})
+
+app.factory('myFactory', function () {
+  var _artist = '';
+  var service = {}
+
+  service.getArtist = function () {
+    return _artist
+  }
+
+  return service;
+})
+```
+
+#### Provider
+
+A provider az egyetlen service amit projekt induláskor fel lehet paraméterezni. Ezt akkor érdemes használni ha modulszintű beállíthatóságot szeretnénk egy szerviznek mielőtt elérhetővé válik.
+```javascript
+app.controller('myProviderCtrl', function ($scope, myProvider) {
+  $scope.artist = myProvider.getArtist();
+  $scope.data.thingFromConfig = myProvider.thingOnConfig;
+});
+app.provider('myProvider', function () {
+  this._artist = '';
+  this.thingFromConfig = '';
+
+  //Only the properties on the object returned from $get are available in the controller.
+  this.$get = function () {
+    var that = this;
+    return {
+      getArtist: function () {
+        return that._artist;
+      },
+      thingonConfig: that.thingFromConfig
+    }
+  }
+});
+app.config(function (myProviderProvider) {
+  myProviderProvider.thingFromConfig = 'This was set in config()';
+})
+```
