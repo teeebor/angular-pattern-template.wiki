@@ -70,6 +70,7 @@ Direktívákba kell foglalni a html elemekhez köthető logikákat. Ez felelős 
 
 A business logic helye. Adatfeldolgozásoknak ajánlott itt lennie, mivel könnyen megosztható lesz más controller-ekkel és service-ekkel.
 
+- Egy példa:
 ```javascript
 
  var NotesModel = EventDispatcher.extend({
@@ -115,6 +116,34 @@ A business logic helye. Adatfeldolgozásoknak ajánlott itt lennie, mivel könny
  NotesController.$inject = ['$scope','NotesModel','Notifications','$route'];
 ```
 
+- Másik példa:
+ ```javascript
+ angular.module('Store')
+.factory('order', function () {
+    var add = function (item) {
+      this.items.push (item);
+    };
+
+    var remove = function (item) {
+      if (this.items.indexOf(item) > -1) {
+        this.items.splice(this.items.indexOf(item), 1);
+      }
+    };
+
+    var total = function () {
+      return this.items.reduce(function (memo, item) {
+        return memo + (item.qty * item.price);
+      }, 0);
+    };
+
+    return {
+      items: [],
+      addToOrder: add,
+      removeFromOrder: remove,
+      totalPrice: total
+    };
+});
+ ```
 #### Service
 
 Service esetén a kód példányként jön létre és a this.XY = function(){} property-vel lehet hozzáadni metódusokat.
