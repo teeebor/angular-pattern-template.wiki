@@ -65,3 +65,22 @@
 - A `case`-t lezáró `break` szó a régióval egy behúzásban legyen
 
 - Tab és space keverése kerülendő, space a preferált
+
+### Kommentek
+
+Legalább funkciószinten kommentelni kell hogy később is érhető maradjon a kód, viszont felesleges kommenteket kerüljük. Csak ami nem egyértelműen észrevehető dolgokat kommenteljük
+
+Az alábbi teljesen felesleges
+
+```javascript
+i=0; // i nullázása
+```
+
+### Változók
+
+Minden változót ajánlott deklarálni használat előtt. Nem azért mert a nyelv nem engedi bárhol létrehozni, hanem mert így könnyebb megtalálni. 
+
+Globális változókat ajánlott elkerülni.
+
+Egyértelmű változ
+
