@@ -54,7 +54,7 @@ square(2, 4, 7.5, 8, 11.5, 21); // returns: [4, 16, 56.25, 64, 132.25, 441]
 
 ##### Tényleges osztályok
 
-Régebben (2015 előtt) a javascriptben nem volt könnyen megvalósítható az osztály, azonban mos megérkeztek az osztályok is a nyelvbe. Megjelent vele a super hívás, prototybe alapú leszármaztatás, példányosság, static metódusok és konstruktorok.
+Régebben (2015 előtt) a javascriptben nem volt könnyen megvalósítható az osztály, azonban most megérkeztek az osztályok is a nyelvbe. Megjelent vele a super hívás, prototybe alapú leszármaztatás, példányosság, static metódusok és konstruktorok.
 
 **Példa**
 
