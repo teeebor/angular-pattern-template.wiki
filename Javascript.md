@@ -82,5 +82,28 @@ Minden változót ajánlott deklarálni használat előtt. Nem azért mert a nye
 
 Globális változókat ajánlott elkerülni.
 
-Egyértelmű változ
+Egyértelmű változónevek használata javasolt, és azok leírása hogy mire lesznek használva.
 
+```javascript
+var currentEntry; // currently selected table entry
+var level;        // indentation level
+var size;         // size of table
+```
+
+A javascript `var` -nak nincs block scope-ja, így ha blokkokban vannak definiálva összezavarhatja a más C-szerű nyelvhez szokott fejlesztőt.
+
+### Metódusok
+
+MInden metódust a használata előtt ajánlott deklarálni.
+
+Belső metódusok elején a változók felsorolása ajánlott, így átláthatóbb lesz a kód.
+
+A metódus neve és a `(` közé space kell, és a blokknyitó `{` pedig a sor végén space-el elválasztva. A blokkzáró karakter `}` a metódussal egy szinten legyen behúzva és a metódus tartalma egy behúzással bejjebb kell legyen.
+
+Amennyiben a metódus névtelen (anonymous), akkor a `function` és a `(` karakter között egy space legyen.
+
+Globális függvények kerülendőek.
+
+### Elnevezések
+
+Az elnevezések csak az angol ABC betűi, számok és a `_` karaktert tartalmazhatja. A `$` prefix foglalt és a `\` nem ajánlott. Az `_` karaktert kezdésre ne használjuk a nevekben. Minden változónév kisbetűvel kezdődik.
