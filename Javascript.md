@@ -106,4 +106,78 @@ Globális függvények kerülendőek.
 
 ### Elnevezések
 
-Az elnevezések csak az angol ABC betűi, számok és a `_` karaktert tartalmazhatja. A `$` prefix foglalt és a `\` nem ajánlott. Az `_` karaktert kezdésre ne használjuk a nevekben. Minden változónév kisbetűvel kezdődik.
+Az elnevezések csak az angol ABC betűi, számok és a `_` karaktert tartalmazhatja. A `$` prefix foglalt és a `\` nem ajánlott. Az `_` karaktert kezdésre ne használjuk a nevekben. Minden változónév kisbetűvel 
+
+### Kifejezések
+
+#### Egyszerű kifejezések
+
+Minden sornak tartalmaznia kell egy kifejezést, és minden kifejezés végére szükséges a `;` karakter. Változó értékadás is ide tartozik.
+
+#### Összefűzött kifejezések
+
+Összefűzött kifejezéseket mindenképp `{` `}` karakterek közé kell tenni.
+
+- A kifejezés tartalma a **szabvány 4 space**-el behúzandó
+- A `{` karakter a kifejezés nevével egy sorban, space-el elválasztva a sor végén legyen
+- A `}` karakter a kifejezés utolsó karaktere és új sorba íradndó azonos behúzáson a kifejezés nevével
+- Minden esetben ki kell írni a `{` és `}` karaktereket még az egysorosakra is. Ha később hozzákerül még bármi így biztos nem fog gondot okozni hogy véletlen lemaradtak a kapcsoszárójelek
+
+#### Labelek [link](https://developer.mozilla.org/hu/docs/Web/JavaScript/Reference/Statements/label)
+
+Kifejezés labelek használata kerülendő. Csak az alábbiakban ajánlott a használata: `while`, `do`, `for`, `switch`
+
+#### return
+
+A visszatérési kifejezés egy sorba kell legyen a `return` parancssal.
+
+#### if
+
+Az alábbi formázás legyen használva:
+
+```javascript
+if (condition) {
+  statements
+}
+
+if (condition) {
+  statements
+} else {
+  statements
+}
+
+if (condition) {
+  statements
+} else if (condition) {
+  statements
+} else {
+  statements
+}
+```
+
+#### for
+
+```javascript
+  for (initialization; condition; update) {
+        statements
+    }
+```
+
+#### while
+
+```javascript
+    while (condition) {
+        statements
+    }
+```
+
+#### do
+
+```javascript
+    do {
+        statements
+    } while (condition);
+```
+
+Ellentétben a többivel ez mindig `;` karakterre végződik
+
