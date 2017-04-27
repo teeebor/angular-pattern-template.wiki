@@ -181,3 +181,83 @@ if (condition) {
 
 Ellentétben a többivel ez mindig `;` karakterre végződik
 
+#### switch
+
+```javascript
+    switch (expression) {
+      case expression:
+          statements
+          break;
+      default:
+          statements
+    }
+```
+
+#### try
+
+```javascript
+    try {
+        statements
+    } catch (variable) {
+        statements
+    }
+
+    try {
+        statements
+    } catch (variable) {
+        statements
+   	} finally {
+        statements
+    }
+```
+
+#### continue
+
+Használata nem ajánlott. A funkció működésének átláthatóságát rontja.
+
+#### with
+
+Használata **erősen nem ajánlott**. Forrás: [Mozilla Developer Network](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/with)
+
+#### [] és {}
+
+`new Object()` helyett `{}`, `new Array()` helyett `[]` használata javasolt.
+Asszociatív tömbök esetén mindig a `{}` karaktereket kell használni. `[]` csak szimpla indexelt tömbre használható.
+
+#### Értékadás kifejezésben
+
+Ezt el kell kerülni mert nem egyértelmű hogy az mi akart lenni
+
+```javascript
+ if (a = b) {
+```
+
+ez akart lenni?
+
+```javascript
+if (a == b) {
+```
+
+vagy inkább ez?
+
+#### === és !== operátorok
+
+Ezek legyenek használva a sima `==` és `!=` operátorok helyett mert azok típuskényszerítenek.
+
+#### Unary + és -
+
+Ezeket kerüljük összeadásnál és `++`-nál mert könnyen összetéveszthető.
+
+```javascript
+total = subtotal + +myInput.value;
+```
+
+inkább így legyen mivel ez nem olvasható félre:
+
+```javascript
+total = subtotal + (+myInput.value);
+```
+
+#### eval használata tilos
+
+Az eval a leginkább félrehasznált feature a javascriptben és használata erősen nem ajánlott.
